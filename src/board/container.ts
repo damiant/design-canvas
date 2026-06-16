@@ -15,9 +15,8 @@ export function createContainer(
   element.className = "board-container";
 
   const rawName = typeof opts.name === "string" ? opts.name.trim() : "";
-  const displayName = rawName && rawName !== "undefined" && rawName !== "null"
-    ? rawName
-    : "Untitled";
+  const displayName =
+    rawName && rawName !== "undefined" && rawName !== "null" ? rawName : "Untitled";
   element.title = displayName;
   const label = document.createElement("span");
   label.className = "board-container-label";
@@ -34,8 +33,7 @@ export function createContainer(
   };
   applyPosition();
 
-  let dragStart: { px: number; py: number; ox: number; oy: number } | null =
-    null;
+  let dragStart: { px: number; py: number; ox: number; oy: number } | null = null;
 
   const onPointerDown = (e: PointerEvent) => {
     e.stopPropagation();
@@ -61,10 +59,12 @@ export function createContainer(
     }
     element.classList.remove("is-dragging");
     if (moved < 4 && e.type === "pointerup") {
-      element.dispatchEvent(new CustomEvent("board-container-click", {
-        bubbles: true,
-        detail: { name: displayName },
-      }));
+      element.dispatchEvent(
+        new CustomEvent("board-container-click", {
+          bubbles: true,
+          detail: { name: displayName },
+        }),
+      );
     }
   };
 
@@ -108,9 +108,12 @@ export function createContainer(
     handle.dataset.corner = corner;
 
     let resizeStart: {
-      px: number; py: number;
-      ox: number; oy: number;
-      ow: number; oh: number;
+      px: number;
+      py: number;
+      ox: number;
+      oy: number;
+      ow: number;
+      oh: number;
     } | null = null;
 
     handle.addEventListener("pointerdown", (e: PointerEvent) => {
